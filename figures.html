@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Figures from the papers · Brent Cody</title>
+<meta name="description" content="Figures from papers by Brent Cody in set theory and graph theory.">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&family=JetBrains+Mono:wght@400;500&family=Press+Start+2P&display=swap" rel="stylesheet">
+
+<!-- MathJax 3 -->
+<script>
+  window.MathJax = { tex: { inlineMath: [['\\(', '\\)']] }, svg: { fontCache: 'global' } };
+</script>
+<script async src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-svg.js"></script>
+
+<style>
+  :root {
+    --paper: #fdfdfb;
+    --ink: #17171a;
+    --muted: #5d5d66;
+    --rule: #d9d8d2;
+    --rule-dark: #9e9d96;
+    --link: #1a3fd0;          /* a calmer take on 1997's #0000EE */
+    --visited: #6a2c9e;       /* ...and on #551A8B */
+    --accent: #9a2fae;        /* orchid, borrowed from the vertex colors in the diagrams */
+    --mark: #f6dcfa;          /* highlighter for jumped-to papers */
+    --chip: #f1f0ea;
+    --shadow: #17171a;
+    --serif: "Source Serif 4", "Times New Roman", Times, serif;
+    --mono: "JetBrains Mono", "Courier New", Courier, monospace;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --paper: #121214;
+      --ink: #e9e8e3;
+      --muted: #a3a2a8;
+      --rule: #2c2c31;
+      --rule-dark: #4a4a52;
+      --link: #8fa8ff;
+      --visited: #c79cf2;
+      --accent: #e3a0f0;
+      --mark: #43254a;
+      --chip: #1c1c20;
+      --shadow: #e3a0f0;
+    }
+  }
+  :root[data-theme="dark"] {
+    --paper: #121214;
+    --ink: #e9e8e3;
+    --muted: #a3a2a8;
+    --rule: #2c2c31;
+    --rule-dark: #4a4a52;
+    --link: #8fa8ff;
+    --visited: #c79cf2;
+    --accent: #e3a0f0;
+    --mark: #43254a;
+    --chip: #1c1c20;
+    --shadow: #e3a0f0;
+  }
+
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; scroll-padding-top: 72px; }
+  body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: var(--serif);
+    font-size: 18px;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* Links: underlined and blue/purple, the way the web intended */
+  a { color: var(--link); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }
+  a:visited { color: var(--visited); }
+  a:hover { text-decoration-thickness: 2px; }
+  a:focus-visible { outline: 2px solid var(--link); outline-offset: 2px; border-radius: 2px; }
+
+  .wrap { max-width: 860px; margin: 0 auto; padding: 0 24px; }
+
+  /* ---------- Top bar: [ bracketed ] nav ---------- */
+  .topbar {
+    position: sticky; top: 0; z-index: 10;
+    background: color-mix(in srgb, var(--paper) 88%, transparent);
+    backdrop-filter: saturate(150%) blur(8px);
+    -webkit-backdrop-filter: saturate(150%) blur(8px);
+    border-bottom: 1px solid var(--rule);
+  }
+  .topbar .wrap {
+    display: flex; align-items: center; justify-content: space-between; gap: 16px;
+    min-height: 56px; font-family: var(--mono); font-size: 14px;
+  }
+  .topbar .home { color: var(--ink); text-decoration: none; white-space: nowrap; font-family: "Press Start 2P", var(--mono); font-size: 11px; letter-spacing: 0; }
+  .topbar .home:visited { color: var(--ink); }
+  nav ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; align-items: center; color: var(--muted); }
+  nav li + li::before { content: "|"; margin: 0 10px; color: var(--rule-dark); }
+  nav ul::before { content: "["; margin-right: 10px; color: var(--rule-dark); }
+  nav ul::after { content: "]"; margin-left: 10px; color: var(--rule-dark); }
+  nav a, nav a:visited { color: var(--ink); text-decoration: none; display: inline-block; padding: 12px 0; }
+  nav a:hover, nav a.active { color: var(--link); text-decoration: underline; text-underline-offset: 4px; }
+  .theme-btn {
+    font: inherit; font-size: 13px; background: none; color: var(--muted);
+    border: 1px solid var(--rule-dark); border-radius: 0; padding: 4px 8px; cursor: pointer;
+    min-height: 32px;
+  }
+  .theme-btn:hover { color: var(--ink); border-color: var(--ink); }
+
+  /* ---------- Header ---------- */
+  header.intro { padding: 64px 0 40px; }
+  .intro-grid { display: grid; grid-template-columns: 200px 1fr; gap: 40px; align-items: center; }
+  figure.portrait { margin: 0; width: 200px; }
+  .frame {
+    position: relative; width: 200px; height: 290px;
+    border: 1px solid var(--ink);
+    box-shadow: 6px 6px 0 var(--shadow);      /* hard, un-blurred, 1999 drop shadow */
+    background: var(--chip); overflow: hidden;
+  }
+  .frame img {
+    position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover;
+    opacity: 0; transition: opacity 3.2s ease-in-out;
+  }
+  .frame img.on { opacity: 1; }
+  .frame.instant img { transition: none; }
+  figure.portrait figcaption span { transition: opacity 1.6s ease; }
+  figure.portrait figcaption { font-family: var(--mono); font-size: 12px; line-height: 1.5; color: var(--muted); margin-top: 14px; height: 3em; overflow: hidden; }
+  h1 {
+    font-size: clamp(44px, 7vw, 64px); line-height: 1.02; letter-spacing: -0.02em;
+    font-weight: 700; margin: 0 0 16px;
+  }
+  .cursor {
+    display: inline-block; width: 0.42em; height: 0.07em; margin-left: 0.1em;
+    background: var(--accent); vertical-align: baseline;
+    animation: blink 1.1s step-end 3;
+  }
+  @keyframes blink { 50% { opacity: 0; } }
+  .role { margin: 0; font-size: 19px; }
+  .role + .role { color: var(--muted); }
+  .contact { margin: 20px 0 0; font-family: var(--mono); font-size: 14px; display: flex; flex-wrap: wrap; gap: 8px 20px; color: var(--muted); }
+  .contact span b { font-weight: 500; color: var(--ink); }
+
+  /* ---------- Sections ---------- */
+  section { padding: 8px 0 40px; }
+  .sec-head {
+    display: flex; align-items: baseline; gap: 14px;
+    margin: 32px 0 24px; padding-bottom: 10px;
+    border-bottom: 3px double var(--rule-dark);   /* modern cousin of <hr> */
+  }
+  .sec-head .num { font-family: var(--mono); font-size: 13px; color: var(--accent); }
+  h2 { margin: 0; font-size: 28px; font-weight: 600; letter-spacing: -0.01em; }
+  .sec-head .meta { margin-left: auto; font-family: var(--mono); font-size: 12px; color: var(--muted); }
+  h3 { font-size: 15px; font-family: var(--mono); font-weight: 500; text-transform: uppercase; letter-spacing: 0.06em; margin: 28px 0 10px; color: var(--muted); }
+
+  .lede { font-size: 20px; line-height: 1.65; margin: 0; }
+  .lede + .lede { margin-top: 16px; }
+  .ref { font-family: var(--mono); font-size: 0.82em; white-space: nowrap; }
+
+  /* ---------- Figures (old-school "fig. n" plates) ---------- */
+  figure.plate { margin: 32px 0; }
+  figure.plate .img { background: var(--paper); padding: 6px 0; }
+  /* Blend the diagrams' white backgrounds into the page color (no file edits) */
+  figure.plate img { display: block; width: 100%; height: auto; margin: 0 auto; mix-blend-mode: multiply; }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) figure.plate img { mix-blend-mode: screen; filter: invert(1) hue-rotate(180deg); }
+  }
+  :root[data-theme="dark"] figure.plate img { mix-blend-mode: screen; filter: invert(1) hue-rotate(180deg); }
+  figure.plate.narrow img { max-width: 520px; }
+  figure.plate.mid img { max-width: 640px; }
+  .ptag.gallery { margin-top: 48px; }
+  .morefigs { font-family: var(--mono); font-size: 14px; margin: 8px 0 0; }
+  figure.plate figcaption { font-size: 15px; color: var(--muted); margin-top: 10px; line-height: 1.5; }
+  figure.plate figcaption .fig { font-family: var(--mono); font-size: 12px; color: var(--accent); margin-right: 6px; }
+  figure.plate.side { float: right; width: 300px; margin: 6px 0 16px 32px; }
+  .clear { clear: both; }
+  .play {
+    font-family: var(--mono); font-size: 12px; color: var(--ink); background: var(--chip);
+    border: 1px solid var(--rule-dark); padding: 2px 8px; margin: 0 2px; cursor: pointer; min-height: 28px;
+  }
+  .play:hover { border-color: var(--ink); }
+  .play[aria-pressed="true"] { background: var(--accent); color: var(--paper); border-color: var(--accent); }
+
+  .odds { list-style: none; padding: 0; margin: 8px 0 0; font-size: 16px; }
+  .odds li.more { color: var(--muted); }
+  .odds li.more::before { content: ""; }
+  .recent { margin: 28px 0 0; padding: 12px 16px; border: 1px solid var(--rule-dark); font-size: 15px; line-height: 1.5; }
+  .recent h3 { margin: 0 0 6px; }
+  .recent ul { list-style: none; margin: 0; padding: 0; }
+  .recent li { display: grid; grid-template-columns: 96px 1fr; gap: 10px; padding: 3px 0; }
+  .recent .when { font-family: var(--mono); font-size: 12px; color: var(--accent); padding-top: 2px; }
+  @media (max-width: 720px) { .recent li { grid-template-columns: 1fr; gap: 0; } }
+  .aside { font-size: 15px; color: var(--muted); margin: 28px 0 0; }
+  .callout { border: 1px solid var(--rule-dark); background: var(--chip); padding: 12px 16px; margin: 0 0 20px; font-size: 16px; line-height: 1.55; }
+  .callout b { font-family: var(--mono); font-size: 13px; font-weight: 500; color: var(--accent); text-transform: uppercase; letter-spacing: .04em; }
+  .callout h3 { margin: 0 0 8px; color: var(--accent); }
+  .callout p { margin: 0; }
+  .callout p + p { margin-top: 10px; }
+  .highlight { font-size: 16px; border-left: 3px solid var(--accent); padding: 4px 0 4px 14px; margin: 0 0 24px; }
+  .highlight b { font-family: var(--mono); font-size: 13px; font-weight: 500; color: var(--accent); text-transform: uppercase; letter-spacing: .04em; margin-right: 4px; }
+  .odds li { padding: 8px 0 8px 22px; position: relative; border-top: 1px dotted var(--rule-dark); }
+  .odds li::before { content: "\2192"; position: absolute; left: 0; color: var(--accent); font-family: var(--mono); }
+
+  /* ---------- Papers ---------- */
+  .ptag { font-family: var(--mono); font-size: 12px; color: var(--muted); margin: 18px 0 4px; text-transform: uppercase; letter-spacing: .06em; }
+  .stukey { font-family: var(--mono); font-size: 12px; color: var(--muted); margin: -8px 0 4px; }
+  sup.stu { color: var(--accent); font-family: var(--mono); font-size: .7em; margin-left: 1px; }
+
+  ol.papers { list-style: none; margin: 0; padding: 0; }
+  ol.papers li {
+    display: grid; grid-template-columns: 52px 1fr; gap: 12px;
+    padding: 5px 10px; margin: 0 -10px;
+    transition: background-color .6s ease;
+  }
+  ol.papers li:last-child { border-bottom: 0; }
+  ol.papers li[hidden] { display: none; }
+  ol.papers li:target { background: var(--mark); }
+  .pnum { font-family: var(--mono); font-size: 14px; color: var(--muted); padding-top: 3px; }
+  .ptitle { font-weight: 600; }
+  .pauth { color: var(--muted); }
+  .pvenue { font-style: italic; }
+  .pdf {
+    font-family: var(--mono); font-size: 12px; font-style: normal; white-space: nowrap;
+    margin-left: 6px;
+  }
+  .pdf a { text-decoration: none; }
+  .pdf a:hover { text-decoration: underline; }
+  .badge {
+    display: inline-block; font-family: var(--mono); font-style: normal; font-size: 11px;
+    letter-spacing: .04em; text-transform: uppercase;
+    padding: 1px 6px; margin-left: 4px; border: 1px solid var(--rule-dark); color: var(--muted);
+    vertical-align: 2px;
+  }
+
+  /* ---------- Students ---------- */
+  .cols { display: grid; grid-template-columns: 1fr 1fr; gap: 0 40px; }
+  ul.plain { list-style: none; padding: 0; margin: 0; }
+  ul.plain li { display: flex; justify-content: space-between; gap: 12px; padding: 7px 0; border-bottom: 1px dotted var(--rule-dark); }
+  ul.plain li .yr { font-family: var(--mono); font-size: 14px; color: var(--muted); white-space: nowrap; }
+  .thesis { margin: 0; }
+  ul.plain.twocol { display: grid; grid-template-columns: 1fr 1fr; gap: 0 40px; margin-top: 16px; }
+
+  /* ---------- Teaching table ---------- */
+  table.courses { width: 100%; border-collapse: collapse; font-size: 17px; }
+  table.courses th {
+    text-align: left; font-family: var(--mono); font-weight: 500; font-size: 12px;
+    text-transform: uppercase; letter-spacing: .06em; color: var(--muted);
+    padding: 0 12px 8px 0; border-bottom: 1px solid var(--ink);
+  }
+  table.courses td { vertical-align: top; padding: 11px 12px 11px 0; border-bottom: 1px solid var(--rule); }
+  table.courses td.code { font-family: var(--mono); font-size: 14px; white-space: nowrap; padding-top: 14px; }
+  table.courses td.mat { font-size: 15px; color: var(--muted); }
+  table.courses tr:hover td { background: var(--chip); }
+
+  /* ---------- Footer ---------- */
+  footer { border-top: 3px double var(--rule-dark); margin-top: 24px; padding: 28px 0 56px; font-family: var(--mono); font-size: 13px; color: var(--muted); }
+  footer .wrap { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; }
+  .button88 {
+    display: inline-flex; align-items: center; justify-content: center;
+    width: 88px; height: 31px; font-family: "Press Start 2P", var(--mono); font-size: 6px; line-height: 1.5; text-align: center; text-transform: uppercase;
+    letter-spacing: .03em; color: var(--ink); background: var(--chip);
+    border: 2px outset var(--rule-dark);
+  }
+  footer a, footer a:visited { color: var(--muted); }
+
+
+  /* ---------- Neon links (colors assigned at random on load) ---------- */
+  :root {
+    --n0: #c8008f; --n0u: #ff3fd8;
+    --n1: #b84a00; --n1u: #ff9a2e;
+    --n2: #7a6a00; --n2u: #f2ff4a;
+    --n3: #0b7d32; --n3u: #45ff7a;
+    --n4: #007a8c; --n4u: #2cf2ff;
+    --n5: #1f48e0; --n5u: #6e9bff;
+    --n6: #8a1fd6; --n6u: #c77dff;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+    --n0: #ddb8ce; --n0u: #ff3fd8;
+    --n1: #ddc9b0; --n1u: #ff9a2e;
+    --n2: #dbdbb5; --n2u: #f2ff4a;
+    --n3: #bcdbbd; --n3u: #45ff7a;
+    --n4: #b7d9d5; --n4u: #2cf2ff;
+    --n5: #c3c9d5; --n5u: #6e9bff;
+    --n6: #d3c4d5; --n6u: #c77dff;
+    }
+  }
+  :root[data-theme="dark"] {
+    --n0: #ddb8ce; --n0u: #ff3fd8;
+    --n1: #ddc9b0; --n1u: #ff9a2e;
+    --n2: #dbdbb5; --n2u: #f2ff4a;
+    --n3: #bcdbbd; --n3u: #45ff7a;
+    --n4: #b7d9d5; --n4u: #2cf2ff;
+    --n5: #c3c9d5; --n5u: #6e9bff;
+    --n6: #d3c4d5; --n6u: #c77dff;
+  }
+  a.n0, a.n0:visited { color: var(--n0); text-decoration-color: var(--n0u); }
+  a.n1, a.n1:visited { color: var(--n1); text-decoration-color: var(--n1u); }
+  a.n2, a.n2:visited { color: var(--n2); text-decoration-color: var(--n2u); }
+  a.n3, a.n3:visited { color: var(--n3); text-decoration-color: var(--n3u); }
+  a.n4, a.n4:visited { color: var(--n4); text-decoration-color: var(--n4u); }
+  a.n5, a.n5:visited { color: var(--n5); text-decoration-color: var(--n5u); }
+  a.n6, a.n6:visited { color: var(--n6); text-decoration-color: var(--n6u); }
+  a.neon { text-decoration-thickness: 2px; transition: text-shadow .2s ease, text-decoration-thickness .2s ease; }
+  a.neon:hover { text-decoration-thickness: 3px; text-shadow: 0 0 10px var(--glow, transparent); }
+
+  /* ---------- Gentle entrance ---------- */
+  .reveal { opacity: 0; transform: translateY(8px); transition: opacity .6s ease, transform .6s ease; }
+  .reveal.in { opacity: 1; transform: none; }
+
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    .cursor { animation: none; }
+    .reveal { opacity: 1; transform: none; transition: none; }
+  }
+
+  /* ---------- Small screens ---------- */
+  @media (max-width: 720px) {
+    body { font-size: 17px; }
+    .wrap { padding: 0 16px; }
+    .topbar .home { display: none; }
+    nav ul { font-size: 12.5px; }
+    nav ul::before, nav ul::after { display: none; }
+    nav li + li::before { margin: 0 6px; }
+    header.intro { padding: 40px 0 24px; }
+    .intro-grid { grid-template-columns: 1fr; gap: 28px; }
+    .frame { width: 160px; height: 232px; }
+    figure.portrait { width: 160px; }
+    .lede { font-size: 18px; }
+    .cols { grid-template-columns: 1fr; }
+    ul.plain.twocol { grid-template-columns: 1fr; }
+    figure.plate.side { float: none; width: 100%; margin: 24px 0; }
+    ol.papers li { grid-template-columns: 40px 1fr; }
+    table.courses thead { display: none; }
+    table.courses, table.courses tbody, table.courses tr, table.courses td { display: block; width: 100%; }
+    table.courses tr { border-bottom: 1px solid var(--rule); padding: 10px 0; }
+    table.courses td { border: 0; padding: 2px 0; }
+    table.courses td.code { padding-top: 0; }
+  }
+
+
+  /* ---------- DOS boot (first visit only, ~1.5s, click/any key skips) ---------- */
+  #boot {
+    position: fixed; inset: 0; z-index: 100; background: #000; color: #c0c0c0;
+    font-family: "JetBrains Mono", "Courier New", monospace; font-size: 15px; line-height: 1.6;
+    padding: 24px; white-space: pre-wrap; cursor: pointer; transition: opacity .25s ease;
+  }
+  #boot.out { opacity: 0; pointer-events: none; }
+  #boot .ok { color: #55ff55; } #boot .warn { color: #ffff55; }
+  #boot .caret { display: inline-block; width: .6em; height: 1em; background: #c0c0c0; vertical-align: -2px; animation: blinkc .5s steps(1) infinite; }
+  @keyframes blinkc { 50% { opacity: 0; } }
+
+  /* ---------- Hidden CRT mode (Konami code; Esc to leave) ---------- */
+  html:root.crt {
+    --paper: #040a05; --ink: #39ff6a; --muted: #22b44c; --rule: #0e3317; --rule-dark: #1d6b31;
+    --link: #8dffad; --visited: #8dffad; --accent: #39ff6a; --mark: #123d1c; --chip: #0a160c; --shadow: #39ff6a;
+    --n0: #39ff6a; --n1: #8dffad; --n2: #b6ff3b; --n3: #39ff6a; --n4: #5dffc0; --n5: #8dffad; --n6: #b6ff3b;
+    --n0u: #39ff6a; --n1u: #8dffad; --n2u: #b6ff3b; --n3u: #39ff6a; --n4u: #5dffc0; --n5u: #8dffad; --n6u: #b6ff3b;
+    --serif: "JetBrains Mono", "Courier New", monospace;
+  }
+  html.crt body { text-shadow: 0 0 3px rgba(57, 255, 106, .55); font-size: 16px; }
+  html.crt body::after {
+    content: ""; position: fixed; inset: 0; pointer-events: none; z-index: 50;
+    background: repeating-linear-gradient(to bottom, rgba(0,0,0,0) 0, rgba(0,0,0,0) 2px, rgba(0,0,0,.28) 3px);
+    box-shadow: inset 0 0 160px rgba(0,0,0,.85);
+  }
+  html.crt figure.plate img { filter: invert(1) sepia(1) hue-rotate(70deg) saturate(4) brightness(.95) !important; mix-blend-mode: screen !important; }
+  html.crt .frame img { filter: grayscale(1) sepia(1) hue-rotate(70deg) saturate(3) brightness(.85); }
+  html.crt .cursor { background: #39ff6a; box-shadow: 0 0 6px #39ff6a; }
+</style>
+</head>
+<body>
+<script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.setAttribute('data-theme',t);}catch(e){}</script>
+<div class="topbar"><div class="wrap"><a class="home" href="index.html">&larr; ~bcody/</a><span></span></div></div>
+<main class="wrap" style="padding-bottom:64px">
+  <div class="sec-head" style="margin-top:48px"><h2>Figures from the papers</h2></div>
+  <p class="ptag">Set theory</p>
+      <figure class="plate">
+        <div class="img"><img src="images/modifying_generic_ultrafilters.png" style="max-width:340px" alt="Diagram with j(κ), κ, j(θ), the image j''H, a generic g and a set A, illustrating how a generic ultrafilter is modified to lift an elementary embedding"></div>
+        <figcaption><span class="fig">fig. 1</span>Modifying generic ultrafilters to lift elementary embeddings <a class="ref" href="index.html#p1">[1]</a>, <a class="ref" href="index.html#p4">[4]</a>, <a class="ref" href="index.html#p5">[5]</a>, <a class="ref" href="index.html#p8">[8]</a>.</figcaption>
+      </figure>
+      <figure class="plate">
+        <div class="img"><img src="images/ramsey_higherarchy_transfinite_indescribability.png" style="max-width:760px" alt="Tree diagram comparing the Ramsey operator applied to two indescribability ideals, with height alpha equal to ot(beta_1 minus beta_0) times omega"></div>
+        <figcaption><span class="fig">fig. 2</span>The Ramsey hierarchy and transfinite indescribability <a class="ref" href="index.html#p13">[13]</a>, <a class="ref" href="index.html#p15">[15]</a>, <a class="ref" href="index.html#p19">[19]</a>, <a class="ref" href="index.html#p23">[23]</a>.</figcaption>
+      </figure>
+      <figure class="plate">
+        <div class="img"><img loading="lazy" src="images/restriction.png" style="max-width:300px" alt="Formula defining the restriction of an infinitary formula phi to alpha as a conjunction of restrictions of formulas psi"></div>
+        <figcaption><span class="fig">fig. 3</span>Restrictions of infinitary formulas <a class="ref" href="index.html#p15">[15]</a>, <a class="ref" href="index.html#p18">[18]</a>, <a class="ref" href="index.html#pa">[a]</a>.</figcaption>
+      </figure>
+  <p class="ptag">Graph theory</p>
+      <figure class="plate">
+        <div class="img"><img loading="lazy" src="images/min_on_mobius.png" style="max-width:560px" alt="Three Möbius ladders with minimal energy vertex subsets shaded black"></div>
+        <figcaption><span class="fig">fig. 4</span>Minimal-energy vertex sets in M&ouml;bius ladders <a class="ref" href="index.html#p21">[21]</a>.</figcaption>
+      </figure>
+      <figure class="plate">
+        <div class="img"><img loading="lazy" src="images/22-perfect.png" style="max-width:540px" alt="A graph G on eight vertices, properly colored with four colors, and its square G squared"></div>
+        <figcaption><span class="fig">fig. 5</span>A \((2,2)\)-perfect graph \(G\) (left) whose square \(G^2\) (right) is not perfect <a class="ref" href="index.html#p25">[25]</a>.</figcaption>
+      </figure>
+      <figure class="plate">
+        <div class="img"><img loading="lazy" src="images/scales.png" style="max-width:812px" alt="Diagram of heptatonic scales drawn as seven-vertex subsets of a 12-cycle, connected in order of increasing energy"></div>
+        <figcaption><span class="fig">fig. 6</span>Heptatonic scales ordered by energy, increasing from left to right <a class="ref" href="index.html#p20">[20]</a>.</figcaption>
+      </figure>
+      <figure class="plate">
+        <div class="img"><img loading="lazy" src="images/triads.png" style="max-width:812px" alt="Diagram of triads drawn as three-vertex subsets of a 12-cycle, with their energies, in order of increasing energy"></div>
+        <figcaption><span class="fig">fig. 7</span>Triads ordered by energy, increasing from left to right <a class="ref" href="index.html#p20">[20]</a>.</figcaption>
+      </figure>
+  <p class="morefigs"><a href="index.html#papers">&larr; Back to the paper list</a></p>
+</main>
+</body>
+</html>
